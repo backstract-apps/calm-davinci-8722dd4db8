@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: calm-davinci-8722dd4db8-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-2caab4-coll-2581a07213d441ca87ba5a9ee87a6834/ # e.g. /infallible-naveen-... calm-davinci-8722dd4db8/
+  scaleTargetRef:
+    name: calm-davinci-8722dd4db8-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: calm-davinci-8722dd4db8-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
